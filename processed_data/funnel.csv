@@ -1,0 +1,9 @@
+step,rows,users,items
+0 raw reviews,7793069,,15474
+1 keep rows with user_id,3176223,1485611.0,14513
+2 drop exact duplicate rows,2832936,1485611.0,14513
+3 drop missing hours,2825200,1483232.0,14448
+"4 dedup (user, item), keep earliest",2824799,1483232.0,14448
+5 positives (hours >= 2),2389602,1332151.0,12781
+6a history positives,1564760,923135.0,9113
+"6b history positives, 5-core",381237,42639.0,4857

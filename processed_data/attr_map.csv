@@ -1,0 +1,1082 @@
+attr_idx,attr_type,value,n_items
+0,developer,Choice of Games,60
+1,developer,Humongous Entertainment,35
+2,developer,Telltale Games,34
+3,developer,"KOEI TECMO GAMES CO., LTD.",33
+4,developer,Warfare Studios,32
+5,developer,EnsenaSoft,30
+6,developer,MumboJumbo,29
+7,developer,HeR Interactive,28
+8,developer,Valve,24
+9,developer,"PopCap Games, Inc.",24
+10,developer,MAGIX Software GmbH,23
+11,developer,HexWar Games,23
+12,developer,Square Enix,21
+13,developer,United Independent Entertainment GmbH,21
+14,developer,putilin_industries,20
+15,developer,Milestone S.r.l.,19
+16,developer,"MicroProse Software, Inc",19
+17,developer,Bohemia Interactive,18
+18,developer,Gogii Games,18
+19,developer,Hosted Games,18
+20,developer,Daedalic Entertainment,17
+21,developer,Ubisoft Montreal,17
+22,developer,id Software,17
+23,developer,Winter Wolves,17
+24,developer,Team17 Digital Ltd,16
+25,developer,Capcom,16
+26,developer,Artifex Mundi,16
+27,developer,Arc System Works,16
+28,developer,Aldorlea Games,16
+29,developer,"Jackbox Games, Inc.",15
+30,developer,Alawar Entertainment,15
+31,developer,FIVE-BN GAMES,15
+32,developer,Just1337 Studio,15
+33,developer,For Kids,15
+34,developer,Spiderweb Software,14
+35,developer,Double Fine Productions,14
+36,developer,Microids,14
+37,developer,NovaLogic,14
+38,developer,Paradox Development Studio,13
+39,developer,Targem Games,13
+40,developer,Cateia Games,13
+41,developer,LucasArts,13
+42,developer,Quiet River,13
+43,developer,3D Realms (Apogee Software),13
+44,developer,Mihai Morosanu,13
+45,developer,Vyacheslav Shilikhin,13
+46,developer,GSC Game World,12
+47,developer,SCS Software,12
+48,developer,Nihon Falcom,12
+49,developer,10tons Ltd,12
+50,developer,"CAPCOM Co., Ltd.",12
+51,developer,b-alive gmbh,12
+52,developer,Creobit,12
+53,developer,Realore,12
+54,developer,Totem Games,12
+55,developer,Individual Software,12
+56,developer,Boogygames Studios,12
+57,developer,Dexion Games,12
+58,developer,Frogwares,11
+59,developer,Ubisoft,11
+60,developer,WayForward,11
+61,developer,Forever Entertainment S. A.,11
+62,developer,1C Company,11
+63,developer,Alawar,11
+64,developer,Tin Man Games,11
+65,developer,Rebellion,10
+66,developer,Nival,10
+67,developer,NeocoreGames,10
+68,developer,Petroglyph,10
+69,developer,Brave Giant LTD,10
+70,developer,Blaze Epic,10
+71,developer,John Wizard,10
+72,developer,Dogenzaka Lab,10
+73,developer,PlayFirst,10
+74,developer,Big Fish Games,10
+75,developer,SEGA,9
+76,developer,Traveller's Tales,9
+77,developer,Techland,9
+78,developer,Haemimont Games,9
+79,developer,"Arcen Games, LLC",9
+80,developer,Big Ant Studios,9
+81,developer,Might and Delight,9
+82,developer,Crystal Dynamics,9
+83,developer,"CINEMAX, s.r.o.",9
+84,developer,"SNK CORPORATION,DotEmu",9
+85,developer,DotEmu,9
+86,developer,DL Softworks,9
+87,developer,Shaman Games Studio,9
+88,developer,Walter Machado,9
+89,developer,Sapphire Dragon Productions,9
+90,developer,Rainbow Games,9
+91,developer,Anatoliy Loginovskikh,9
+92,developer,SimBin,9
+93,developer,Sandlot Games,9
+94,developer,Amaterasu Software,9
+95,developer,DRUNKEN APES,9
+96,developer,Frozenbyte,8
+97,developer,Gearbox Software,8
+98,developer,Firaxis Games,8
+99,developer,Stardock Entertainment,8
+100,developer,ASTRO PORT,8
+101,developer,Larian Studios,8
+102,developer,Funcom,8
+103,developer,FireFly Studios,8
+104,developer,Minor Key Games,8
+105,developer,Wastelands Interactive,8
+106,developer,07th Expansion,8
+107,developer,Enlight Software Limited,8
+108,developer,Zeiva Inc,8
+109,developer,Tonguç Bodur,8
+110,developer,Cleverweek,8
+111,developer,ebi-hime,8
+112,developer,SimProse Studios,8
+113,developer,"Nippon Ichi Software, Inc.",8
+114,developer,Blue Tea Games,8
+115,developer,Notus Games Ltd,8
+116,developer,Sierra,7
+117,developer,Klei Entertainment,7
+118,developer,Cobra Mobile,7
+119,developer,Reality Pump Studios,7
+120,developer,Realmforge Studios,7
+121,developer,Egosoft,7
+122,developer,Gaijin Games,7
+123,developer,Positech Games,7
+124,developer,Sigma Team Inc.,7
+125,developer,Giants Software,7
+126,developer,Eugen Systems,7
+127,developer,Bethesda Game Studios,7
+128,developer,Zachtronics,7
+129,developer,Wadjet Eye Games,7
+130,developer,Ludosity,7
+131,developer,Pixeljam,7
+132,developer,Lonely Troops,7
+133,developer,Orange_Juice,7
+134,developer,Matthew Brown,7
+135,developer,VIS - Visual Imagination Software,7
+136,developer,Scott Cawthon,7
+137,developer,Hyper Hippo Games,7
+138,developer,VisualArts/Key,7
+139,developer,roseVeRte,7
+140,developer,InvertMouse,7
+141,developer,Zoo Corporation,7
+142,developer,Anarchy Enterprises,7
+143,developer,SpinTop Games,7
+144,developer,Interplay Entertainment Corp.,7
+145,developer,Orangepixel,7
+146,developer,Astronomic Games,7
+147,developer,Impressions Games,7
+148,developer,Hipix Studio,7
+149,developer,Sunward Games,7
+150,developer,Vladimir Maslov,7
+151,developer,BANDAI NAMCO Studios Inc.,7
+152,developer,rokaplay,7
+153,developer,3DDUO,7
+154,developer,André Bertaglia,7
+155,developer,ERS G Studios,7
+156,developer,Eipix Entertainment,7
+157,developer,Tero Lunkka,7
+158,developer,GameHouse,7
+159,developer,Sergej110,7
+160,developer,Blender Games,7
+161,developer,BioWare,6
+162,developer,EA Los Angeles,6
+163,developer,Climax Studios,6
+164,developer,Blue Byte,6
+165,developer,Daybreak Game Company,6
+166,developer,inXile Entertainment,6
+167,developer,Croteam,6
+168,developer,Cyanide,6
+169,developer,Pendulo Studios,6
+170,developer,Reality Pump,6
+171,developer,Cyanide Studios,6
+172,developer,Alientrap,6
+173,developer,Illwinter Game Design,6
+174,developer,Obsidian Entertainment,6
+175,developer,Creative Assembly,6
+176,developer,KING Art,6
+177,developer,ACE Team,6
+178,developer,City Interactive,6
+179,developer,Black Forest Games,6
+180,developer,Core Design,6
+181,developer,Nadeo,6
+182,developer,11 bit studios,6
+183,developer,Cyanide Studio,6
+184,developer,N3V Games,6
+185,developer,Eko Software,6
+186,developer,Endless Loop Studios,6
+187,developer,1C:InoCo,6
+188,developer,Rake in Grass,6
+189,developer,Eversim,6
+190,developer,Tale of Tales,6
+191,developer,Rail Slave Games,6
+192,developer,Pyro Studios,6
+193,developer,MagicIndie,6
+194,developer,Ageod,6
+195,developer,"Jetdogs Studios,Zoom Out Games",6
+196,developer,TML-Studios,6
+197,developer,Fallen Tree Games Ltd,6
+198,developer,Grey Dog Software,6
+199,developer,Frontwing,6
+200,developer,JoyBits Ltd.,6
+201,developer,Soccer Manager Ltd,6
+202,developer,phime studio LLC,6
+203,developer,exosyphen studios,6
+204,developer,Last Day of Work,6
+205,developer,Elephant Games,6
+206,developer,Absolutist Ltd.,6
+207,developer,TRIANGLE SERVICE,6
+208,developer,DreamsSoftGames,6
+209,developer,"Sports Mogul, Inc.",6
+210,developer,CyberLink,6
+211,developer,Alexey Glinskiy,6
+212,developer,ColloseusX,6
+213,developer,Ripknot Systems,6
+214,developer,bch waves studio,6
+215,developer,Laush Dmitriy Sergeevich,6
+216,developer,Arcane Raise,6
+217,developer,LillyWelland inc.,6
+218,developer,baKno Games,6
+219,developer,RewindApp,6
+220,developer,TSS Studio,6
+221,developer,Saber Interactive,5
+222,developer,Zeboyd Games,5
+223,developer,Mommy's Best Games,5
+224,developer,Frogames,5
+225,developer,Deck13,5
+226,developer,Infinite Interactive,5
+227,developer,"Epic Games, Inc.",5
+228,developer,Introversion Software,5
+229,developer,Red Storm Entertainment,5
+230,developer,Strategy First,5
+231,developer,Arkane Studios,5
+232,developer,"Tilted Mill Entertainment, Inc.",5
+233,developer,Crytek,5
+234,developer,Hothead Games,5
+235,developer,Futuremark,5
+236,developer,"Hassey Enterprises, Inc.",5
+237,developer,Two Tribes,5
+238,developer,Team 6 Studios,5
+239,developer,Relic Entertainment,5
+240,developer,Brandon Brizzi,5
+241,developer,Digital Reality,5
+242,developer,Tribute Games Inc.,5
+243,developer,Cyan Worlds,5
+244,developer,Hanako Games,5
+245,developer,Blendo Games,5
+246,developer,The Farm 51,5
+247,developer,Ankama Studio,5
+248,developer,Animation Arts,5
+249,developer,KADOKAWA,5
+250,developer,Avalanche Studios,5
+251,developer,Fatshark,5
+252,developer,Codemasters,5
+253,developer,Digital Leisure Inc.,5
+254,developer,Flying Wild Hog,5
+255,developer,Raven Software,5
+256,developer,Actalogic,5
+257,developer,Deck 13,5
+258,developer,Idea Factory,5
+259,developer,BattleGoat Studios,5
+260,developer,Nomad Games,5
+261,developer,Piranha Bytes,5
+262,developer,ClockStone,5
+263,developer,BlueLine Games,5
+264,developer,Darkling Room,5
+265,developer,Spellbound,5
+266,developer,Milkstone Studios,5
+267,developer,"Fancy Bytes, Reactor",5
+268,developer,"Amaranth Games, LLC",5
+269,developer,Sunlight Games,5
+270,developer,Excalibur,5
+271,developer,Volition,5
+272,developer,Sproing,5
+273,developer,bumblebee,5
+274,developer,Krome Studios,5
+275,developer,Microblast Games,5
+276,developer,VaragtP,5
+277,developer,Zojoi,5
+278,developer,RosePortal Games,5
+279,developer,Avalanche Software,5
+280,developer,Sports Interactive,5
+281,developer,Gunnar Games,5
+282,developer,Access Software,5
+283,developer,Sanuk Games,5
+284,developer,Dreamatrix,5
+285,developer,Jetdogs Studios,5
+286,developer,Sometimes You,5
+287,developer,3000AD,5
+288,developer,Dharker Studio,5
+289,developer,Grey Alien Games,5
+290,developer,Funatics Software,5
+291,developer,BurstRay Games,5
+292,developer,David Mulder,5
+293,developer,World-Loom,5
+294,developer,Michaela Laws,5
+295,developer,Big Fat Simulations Inc.,5
+296,developer,Russpuppy,5
+297,developer,Space Monkey International,5
+298,developer,Bloober Team SA,5
+299,developer,Gas Powered Games,5
+300,developer,Digital Melody,5
+301,developer,Racing Bros,5
+302,developer,"Pilgrim Adventures,GrabTheGames Studios",5
+303,developer,BrainGoodGames,5
+304,developer,FreezeNova,5
+305,developer,Peace,5
+306,developer,Big Fish Studios,5
+307,developer,"CFK Co., Ltd.",5
+308,developer,HeroCraft,5
+309,developer,"Mindware Co.,Ltd.",5
+310,developer,Wolverine Studios,5
+311,developer,Z-Software,5
+312,developer,Alternative Software Ltd,5
+313,developer,Mykhail Konokh,5
+314,developer,"Daniel Ritchie - Squirreldome.com,Philip Staiger - TheBest3D.com",5
+315,developer,Urbanscan,5
+316,developer,Serious Games Interactive,5
+317,developer,XiNFiNiTY Games,5
+318,developer,HFM Games,5
+319,developer,Robert Alvarez,5
+320,developer,Bmc Studio,5
+321,developer,Starodymov,5
+322,developer,Vidas Salavejus,5
+323,developer,ThinkOfGames,5
+324,developer,Spectrum Games,5
+325,developer,RPG Video,5
+326,developer,VIS-Games,5
+327,developer,DIGIDICED,5
+328,developer,Anawiki Games,5
+329,developer,BottleCube inc.,5
+330,developer,Manic Mind Game Lab,5
+331,developer,Primitive Studio,5
+332,developer,Indie Games Studio,5
+333,developer,Oriplay,5
+334,developer,"Nikita ""Ghost_RUS""",5
+335,genres,Indie,9381
+336,genres,Action,6185
+337,genres,Adventure,5016
+338,genres,Casual,4371
+339,genres,Strategy,3096
+340,genres,RPG,2445
+341,genres,Simulation,2263
+342,genres,Early Access,1257
+343,genres,Free to Play,847
+344,genres,Sports,551
+345,genres,Racing,524
+346,genres,Massively Multiplayer,416
+347,genres,Utilities,139
+348,genres,Design &amp; Illustration,108
+349,genres,Animation &amp; Modeling,79
+350,genres,Video Production,58
+351,genres,Education,55
+352,genres,Software Training,42
+353,genres,Audio Production,41
+354,genres,Photo Editing,31
+355,genres,Web Publishing,28
+356,publisher,Strategy First,124
+357,publisher,Ubisoft,107
+358,publisher,KISS ltd,101
+359,publisher,THQ Nordic,96
+360,publisher,Square Enix,87
+361,publisher,Degica,71
+362,publisher,1C Company,70
+363,publisher,Big Fish Games,70
+364,publisher,SEGA,60
+365,publisher,Choice of Games,60
+366,publisher,Slitherine Ltd.,57
+367,publisher,Buka Entertainment,55
+368,publisher,United Independent Entertainment GmbH,55
+369,publisher,Artifex Mundi,54
+370,publisher,Back To Basics Gaming,53
+371,publisher,Paradox Interactive,52
+372,publisher,AGM PLAYISM,51
+373,publisher,Devolver Digital,50
+374,publisher,Sekai Project,49
+375,publisher,Activision,46
+376,publisher,Focus Home Interactive,45
+377,publisher,Dagestan Technology,43
+378,publisher,Viva Media,42
+379,publisher,Daedalic Entertainment,41
+380,publisher,Plug In Digital,41
+381,publisher,Kalypso Media Digital,40
+382,publisher,Microids,40
+383,publisher,New Reality Games,39
+384,publisher,BANDAI NAMCO Entertainment,38
+385,publisher,Forever Entertainment S. A.,38
+386,publisher,Aldorlea Games,38
+387,publisher,Sometimes You,38
+388,publisher,Atriagames,38
+389,publisher,Disney Interactive,37
+390,publisher,Libredia,37
+391,publisher,Headup Games,35
+392,publisher,Capcom,35
+393,publisher,Iceberg Interactive,34
+394,publisher,MumboJumbo,34
+395,publisher,Telltale Games,34
+396,publisher,"Humongous Entertainment, Nightdive Studios",34
+397,publisher,"KOEI TECMO GAMES CO., LTD.",33
+398,publisher,Electronic Arts,32
+399,publisher,Deep Silver,32
+400,publisher,"PopCap Games, Inc.",32
+401,publisher,Team17 Digital Ltd,30
+402,publisher,Bethesda Softworks,30
+403,publisher,HeR Interactive,30
+404,publisher,EnsenaSoft,30
+405,publisher,"Retroism, Nightdive Studios",29
+406,publisher,Black Shell Media,29
+407,publisher,HexWar Games,28
+408,publisher,Valve,27
+409,publisher,Bohemia Interactive,26
+410,publisher,Warner Bros. Interactive Entertainment,24
+411,publisher,2K Games,24
+412,publisher,Nightdive Studios,24
+413,publisher,Atari,24
+414,publisher,MAGIX Software GmbH,24
+415,publisher,"LucasArts, Lucasfilm, Disney Interactive",23
+416,publisher,Topware Interactive,22
+417,publisher,tinyBuild,22
+418,publisher,id Software,22
+419,publisher,Nyu Media,21
+420,publisher,MangaGamer,21
+421,publisher,Alawar Entertainment,21
+422,publisher,Microsoft Studios,20
+423,publisher,Digital Tribe,20
+424,publisher,505 Games,20
+425,publisher,Adult Swim Games,20
+426,publisher,"KISS ltd, Funbox Media Ltd",20
+427,publisher,8Floor,20
+428,publisher,3D Realms (Apogee Software),20
+429,publisher,Merge Games,19
+430,publisher,Rebellion,19
+431,publisher,Rising Star Games,19
+432,publisher,putilin_industries,19
+433,publisher,Meridian4,18
+434,publisher,Codemasters,18
+435,publisher,Curve Digital,18
+436,publisher,Jetdogs Studios,18
+437,publisher,Warfare Studios,18
+438,publisher,RunServer,18
+439,publisher,Hosted Games,18
+440,publisher,Just1337 Publisher,18
+441,publisher,PlayFirst,18
+442,publisher,AYE Technology,18
+443,publisher,"ValuSoft, Retroism",17
+444,publisher,Winter Wolves,17
+445,publisher,Excalibur Games,17
+446,publisher,OtakuMaker SARL,17
+447,publisher,Interplay Entertainment Corp.,16
+448,publisher,SNK CORPORATION,16
+449,publisher,Fruitbat Factory,16
+450,publisher,Arc System Works,16
+451,publisher,2K,16
+452,publisher,Green Man Gaming Publishing,16
+453,publisher,Dogenzaka Lab,16
+454,publisher,Flying Interactive,16
+455,publisher,"NIS America, Inc.",15
+456,publisher,"Jackbox Games, Inc.",15
+457,publisher,"NovaLogic, THQ Nordic",15
+458,publisher,Milestone S.r.l.,15
+459,publisher,iWin,15
+460,publisher,For Kids,15
+461,publisher,Rockstar Games,14
+462,publisher,Spiderweb Software,14
+463,publisher,Stardock Entertainment,14
+464,publisher,Reverb Triple XP,14
+465,publisher,Digerati Distribution,14
+466,publisher,"XSEED Games, Marvelous USA, Inc.",14
+467,publisher,Surprise Attack,14
+468,publisher,Microids Indie,14
+469,publisher,FIVE-BN GAMES,14
+470,publisher,Wadjet Eye Games,13
+471,publisher,Interplay Inc.,13
+472,publisher,astragon Entertainment GmbH,13
+473,publisher,Phoenix Online Publishing,13
+474,publisher,Good Shepherd Entertainment,13
+475,publisher,Retroism,13
+476,publisher,Badland Games,13
+477,publisher,Zoo Corporation,13
+478,publisher,GrabTheGames,13
+479,publisher,SOEDESCO Publishing,13
+480,publisher,Quiet River,13
+481,publisher,Console Classics,13
+482,publisher,Individual Software,13
+483,publisher,GameHouse,13
+484,publisher,Vyacheslav Shilikhin,13
+485,publisher,Double Fine Productions,12
+486,publisher,Versus Evil,12
+487,publisher,Ghostlight LTD,12
+488,publisher,Aerosoft GmbH,12
+489,publisher,10tons Ltd,12
+490,publisher,"Playdius, Plug In Digital",12
+491,publisher,b-alive gmbh,12
+492,publisher,Idea Factory International,12
+493,publisher,Bigben Interactive,12
+494,publisher,Qumaron,12
+495,publisher,SimBin,12
+496,publisher,Boogygames Studios,12
+497,publisher,Tero Lunkka,12
+498,publisher,Dexion Games,12
+499,publisher,Frogwares,11
+500,publisher,Tripwire Interactive,11
+501,publisher,Asmodee Digital,11
+502,publisher,Tin Man Games,11
+503,publisher,None,11
+504,publisher,Siberian Digital,11
+505,publisher,OtakuMaker.com,11
+506,publisher,Mihai Morosanu,11
+507,publisher,VT Publishing,11
+508,publisher,Positech Games,10
+509,publisher,ATLUS USA,10
+510,publisher,Apogee Software,10
+511,publisher,CI Games,10
+512,publisher,Might and Delight,10
+513,publisher,"CINEMAX, s.r.o.",10
+514,publisher,DotEmu,10
+515,publisher,HeroCraft,10
+516,publisher,rondomedia GmbH,10
+517,publisher,Blaze Epic,10
+518,publisher,Nova Dimension,10
+519,publisher,Sandlot Games,10
+520,publisher,rokaplay,10
+521,publisher,Enjoy Games,10
+522,publisher,Akella,9
+523,publisher,Deck13,9
+524,publisher,Ripstone,9
+525,publisher,"Arcen Games, LLC",9
+526,publisher,Kasedo Games,9
+527,publisher,Mastertronic,9
+528,publisher,Konami Digital Entertainment,9
+529,publisher,Pixeljam,9
+530,publisher,Wastelands Interactive,9
+531,publisher,roseVeRte,9
+532,publisher,N/A,9
+533,publisher,Walter Machado,9
+534,publisher,John Wizard,9
+535,publisher,K Bros Games,9
+536,publisher,Sapphire Dragon Productions,9
+537,publisher,Rainbow Games,9
+538,publisher,Kongregate,9
+539,publisher,Anikids,9
+540,publisher,Amaterasu Software,9
+541,publisher,ArcaneRaise,9
+542,publisher,DRUNKEN APES,9
+543,publisher,GSC World Publishing,8
+544,publisher,1C Online Games,8
+545,publisher,Hanako Games,8
+546,publisher,Big Ant Studios,8
+547,publisher,Funcom,8
+548,publisher,FireFly Studios,8
+549,publisher,Clickteam,8
+550,publisher,"Nicalis, Inc.",8
+551,publisher,"Warner Bros. Interactive Entertainment, Feral Interactive (Mac)",8
+552,publisher,Minor Key Games,8
+553,publisher,Screen 7,8
+554,publisher,Crescent Moon Games,8
+555,publisher,Nkidu Games Inc.,8
+556,publisher,exosyphen studios,8
+557,publisher,KEMCO,8
+558,publisher,Zeiva Inc,8
+559,publisher,Tonguç Bodur,8
+560,publisher,Cleverweek,8
+561,publisher,Petroglyph,8
+562,publisher,Absolutist Ltd.,8
+563,publisher,Xitilon,8
+564,publisher,Notus Games Ltd,8
+565,publisher,ILLUMICORP,8
+566,publisher,Frozenbyte,7
+567,publisher,Daybreak Game Company,7
+568,publisher,Egosoft,7
+569,publisher,Gaijin Games,7
+570,publisher,Sigma Team Inc.,7
+571,publisher,Chucklefish,7
+572,publisher,Larian Studios,7
+573,publisher,Gravity Interactive,7
+574,publisher,Cyanide,7
+575,publisher,Neko Entertainment,7
+576,publisher,Zachtronics,7
+577,publisher,11 bit studios,7
+578,publisher,Ludosity,7
+579,publisher,WayForward,7
+580,publisher,Lonely Troops,7
+581,publisher,"H2 Interactive Co., Ltd.",7
+582,publisher,Matthew Brown,7
+583,publisher,"CAPCOM Co., Ltd.",7
+584,publisher,Scott Cawthon,7
+585,publisher,Hyper Hippo Games,7
+586,publisher,Choice Provisions,7
+587,publisher,InvertMouse,7
+588,publisher,JoyBits Ltd.,7
+589,publisher,Anarchy Enterprises,7
+590,publisher,Orangepixel,7
+591,publisher,SimProse Studios,7
+592,publisher,Vladimir Maslov,7
+593,publisher,KishMish Games,7
+594,publisher,Alternative Software Ltd,7
+595,publisher,Phat Phrog Studios,7
+596,publisher,PsychoFlux Entertainment,7
+597,publisher,André Bertaglia,7
+598,publisher,Indovers Studio,7
+599,publisher,Sergej110,7
+600,publisher,Blender Games,7
+601,publisher,Klei Entertainment,6
+602,publisher,"Topware Interactive, ACE",6
+603,publisher,Immanitas Entertainment GmbH,6
+604,publisher,Alientrap,6
+605,publisher,Coffee Stain Publishing,6
+606,publisher,Illwinter Game Design,6
+607,publisher,Nexon America Inc.,6
+608,publisher,Ankama Games,6
+609,publisher,"Black Forest Games, THQ Nordic",6
+610,publisher,SCS Software,6
+611,publisher,Nival,6
+612,publisher,Rooster Teeth Games,6
+613,publisher,Endless Loop Studios,6
+614,publisher,Rake in Grass,6
+615,publisher,Eversim,6
+616,publisher,Tale of Tales,6
+617,publisher,Armor Games Studios,6
+618,publisher,Shaman Games Studio,6
+619,publisher,Soccer Manager Ltd,6
+620,publisher,Red Splat Games,6
+621,publisher,Play sp. z o. o.,6
+622,publisher,Michaela Laws,6
+623,publisher,"Piko Interactive LLC, Classics Digital",6
+624,publisher,phime studio LLC,6
+625,publisher,Afterthought Studios,6
+626,publisher,Red Dahlia,6
+627,publisher,StarSystemStudios™,6
+628,publisher,Rockin' Android,6
+629,publisher,Last Day of Work,6
+630,publisher,rokapublish,6
+631,publisher,DreamsSoftGames,6
+632,publisher,"Sports Mogul, Inc.",6
+633,publisher,ThinkOfGames,6
+634,publisher,"Retroism, ValuSoft",6
+635,publisher,Alexey Glinskiy,6
+636,publisher,Ripknot Systems,6
+637,publisher,Interplay,6
+638,publisher,bch waves studio,6
+639,publisher,Ghost_RUS Games,6
+640,publisher,Bitlock Studio,6
+641,publisher,baKno Games,6
+642,publisher,RewindApp,6
+643,publisher,TSS Studio,6
+644,publisher,Cobra Mobile,5
+645,publisher,"Epic Games, Inc.",5
+646,publisher,Introversion Software,5
+647,publisher,"Dejobaan Games, LLC",5
+648,publisher,Missing Link Games,5
+649,publisher,Futuremark,5
+650,publisher,"Hassey Enterprises, Inc.",5
+651,publisher,inXile Entertainment,5
+652,publisher,Brandon Brizzi,5
+653,publisher,Tribute Games Inc.,5
+654,publisher,Cyan Worlds,5
+655,publisher,Blendo Games,5
+656,publisher,NeocoreGames,5
+657,publisher,Giants Software,5
+658,publisher,Frictional Games,5
+659,publisher,Digital Leisure Inc.,5
+660,publisher,Bossa Studios,5
+661,publisher,Assemble Entertainment,5
+662,publisher,Fatshark,5
+663,publisher,Double Eleven,5
+664,publisher,BattleGoat Studios,5
+665,publisher,N3V Games,5
+666,publisher,BlueLine Games,5
+667,publisher,Perfect World Entertainment,5
+668,publisher,"Midnight City, Majesco Entertainment",5
+669,publisher,Nomad Games,5
+670,publisher,Serenity Forge,5
+671,publisher,Milkstone Studios,5
+672,publisher,Revolution Software Ltd,5
+673,publisher,IndieGala,5
+674,publisher,"Merge Games, Headup Games",5
+675,publisher,The Game Creators,5
+676,publisher,Finji,5
+677,publisher,Microblast Games,5
+678,publisher,VaragtP,5
+679,publisher,Ubisoft Entertainment,5
+680,publisher,Wargaming Labs,5
+681,publisher,Chubby Pixel,5
+682,publisher,Trion Worlds,5
+683,publisher,Dreamatrix,5
+684,publisher,EuroVideo Medien,5
+685,publisher,Ravenscourt,5
+686,publisher,3000AD,5
+687,publisher,Dharker Studio,5
+688,publisher,JAST USA,5
+689,publisher,BurstRay Games,5
+690,publisher,"Bigben Interactive, Plug In Digital",5
+691,publisher,Big Fat Simulations Inc.,5
+692,publisher,Axis Games,5
+693,publisher,Epic Quest Games,5
+694,publisher,Raw Fury,5
+695,publisher,Russpuppy,5
+696,publisher,ANPA.US,5
+697,publisher,BrainGoodGames,5
+698,publisher,"Retroism, Enlight Software Limited",5
+699,publisher,FreezeNova,5
+700,publisher,Peace,5
+701,publisher,PQube Limited,5
+702,publisher,"CFK Co., Ltd.",5
+703,publisher,"Mindware Co.,Ltd.",5
+704,publisher,Aksys Games,5
+705,publisher,NIKITA ONLINE,5
+706,publisher,RedFox Games,5
+707,publisher,Serious Games Interactive,5
+708,publisher,Rock Path Collective,5
+709,publisher,HFM Games,5
+710,publisher,Displacement Studios,5
+711,publisher,Bmc Studio,5
+712,publisher,Vidas Salavejus,5
+713,publisher,DIGIDICED,5
+714,publisher,Anawiki Games,5
+715,publisher,BottleCube inc.,5
+716,publisher,Primitive Studio,5
+717,publisher,Indie Games Studio,5
+718,publisher,Laush Studio,5
+719,publisher,cada,5
+720,publisher,EHTechnology,5
+721,specs,Single-player,13148
+722,specs,Steam Achievements,7934
+723,specs,Steam Trading Cards,6411
+724,specs,Steam Cloud,4384
+725,specs,Full controller support,3417
+726,specs,Multi-player,2699
+727,specs,Partial Controller Support,2506
+728,specs,Steam Leaderboards,2053
+729,specs,Shared/Split Screen,1359
+730,specs,Co-op,1148
+731,specs,Stats,1128
+732,specs,Online Multi-Player,1035
+733,specs,Cross-Platform Multiplayer,724
+734,specs,Includes level editor,718
+735,specs,Local Multi-Player,698
+736,specs,Captions available,628
+737,specs,Steam Workshop,606
+738,specs,Local Co-op,490
+739,specs,Online Co-op,443
+740,specs,In-App Purchases,385
+741,specs,MMO,310
+742,specs,Commentary available,118
+743,specs,Valve Anti-Cheat enabled,102
+744,specs,Steam Turn Notifications,48
+745,specs,Includes Source SDK,35
+746,specs,Downloadable Content,18
+747,specs,Game demo,18
+748,specs,Mods,10
+749,specs,Mods (require HL2),8
+750,tags,Indie,9854
+751,tags,Action,6790
+752,tags,Adventure,5897
+753,tags,Casual,4915
+754,tags,Singleplayer,3884
+755,tags,Strategy,3461
+756,tags,RPG,2732
+757,tags,Simulation,2596
+758,tags,Multiplayer,2060
+759,tags,Great Soundtrack,1941
+760,tags,Puzzle,1860
+761,tags,2D,1777
+762,tags,Atmospheric,1573
+763,tags,Platformer,1314
+764,tags,Early Access,1257
+765,tags,Pixel Graphics,1174
+766,tags,Story Rich,1172
+767,tags,Sci-fi,1164
+768,tags,Difficult,1164
+769,tags,Female Protagonist,1093
+770,tags,Anime,1089
+771,tags,Horror,1067
+772,tags,Co-op,1048
+773,tags,Shooter,1046
+774,tags,Open World,1044
+775,tags,Fantasy,1029
+776,tags,Free to Play,998
+777,tags,Funny,988
+778,tags,First-Person,898
+779,tags,Retro,860
+780,tags,Arcade,830
+781,tags,Point & Click,820
+782,tags,FPS,781
+783,tags,Comedy,765
+784,tags,Survival,739
+785,tags,Classic,721
+786,tags,Sandbox,678
+787,tags,Turn-Based,659
+788,tags,Space,616
+789,tags,Sports,592
+790,tags,Third Person,576
+791,tags,Family Friendly,572
+792,tags,Racing,563
+793,tags,Massively Multiplayer,547
+794,tags,Visual Novel,525
+795,tags,Exploration,493
+796,tags,Cute,489
+797,tags,Shoot 'Em Up,482
+798,tags,Local Co-Op,478
+799,tags,Gore,465
+800,tags,Local Multiplayer,464
+801,tags,Rogue-like,455
+802,tags,Tactical,447
+803,tags,Controller,431
+804,tags,Zombies,429
+805,tags,RTS,395
+806,tags,Mystery,394
+807,tags,Turn-Based Strategy,390
+808,tags,RPGMaker,389
+809,tags,Hidden Object,389
+810,tags,Psychological Horror,373
+811,tags,Nudity,358
+812,tags,Short,345
+813,tags,Memes,342
+814,tags,Online Co-Op,340
+815,tags,Replay Value,333
+816,tags,Side Scroller,331
+817,tags,Puzzle-Platformer,323
+818,tags,Fast-Paced,320
+819,tags,Management,320
+820,tags,Tower Defense,313
+821,tags,Physics,302
+822,tags,Action RPG,300
+823,tags,Historical,294
+824,tags,Building,286
+825,tags,Dark,283
+826,tags,Stealth,279
+827,tags,Hack and Slash,274
+828,tags,Bullet Hell,270
+829,tags,Crafting,260
+830,tags,Top-Down,260
+831,tags,Survival Horror,256
+832,tags,Violent,255
+833,tags,JRPG,252
+834,tags,Walking Simulator,252
+835,tags,4 Player Local,249
+836,tags,War,241
+837,tags,Colorful,238
+838,tags,Rogue-lite,237
+839,tags,Relaxing,234
+840,tags,Fighting,219
+841,tags,Card Game,217
+842,tags,Dungeon Crawler,214
+843,tags,Isometric,213
+844,tags,Third-Person Shooter,212
+845,tags,Action-Adventure,206
+846,tags,PvP,206
+847,tags,Competitive,202
+848,tags,Post-apocalyptic,199
+849,tags,Procedural Generation,198
+850,tags,Education,197
+851,tags,Minimalist,196
+852,tags,Moddable,191
+853,tags,Medieval,191
+854,tags,World War II,190
+855,tags,Realistic,186
+856,tags,Movie,183
+857,tags,Metroidvania,180
+858,tags,Board Game,178
+859,tags,Cyberpunk,176
+860,tags,Turn-Based Combat,176
+861,tags,Choices Matter,175
+862,tags,Character Customization,173
+863,tags,Music,173
+864,tags,Twin Stick Shooter,172
+865,tags,Beat 'em up,172
+866,tags,Choose Your Own Adventure,168
+867,tags,Episodic,167
+868,tags,Robots,166
+869,tags,Top-Down Shooter,166
+870,tags,MMORPG,161
+871,tags,Turn-Based Tactics,160
+872,tags,Military,153
+873,tags,Sexual Content,150
+874,tags,Steampunk,149
+875,tags,Surreal,149
+876,tags,Design & Illustration,149
+877,tags,Magic,147
+878,tags,Utilities,146
+879,tags,Aliens,145
+880,tags,Match 3,145
+881,tags,Economy,145
+882,tags,Detective,144
+883,tags,Futuristic,143
+884,tags,3D Platformer,143
+885,tags,Mature,142
+886,tags,Dark Fantasy,141
+887,tags,Base Building,138
+888,tags,Romance,135
+889,tags,1990's,133
+890,tags,City Builder,133
+891,tags,Illuminati,132
+892,tags,Level Editor,128
+893,tags,Perma Death,127
+894,tags,Dating Sim,123
+895,tags,Flight,121
+896,tags,Parkour,120
+897,tags,Multiple Endings,118
+898,tags,Kickstarter,118
+899,tags,Team-Based,116
+900,tags,Driving,116
+901,tags,Grand Strategy,110
+902,tags,Remake,109
+903,tags,Text-Based,108
+904,tags,Dark Humor,105
+905,tags,Cartoony,105
+906,tags,Hand-drawn,104
+907,tags,4X,103
+908,tags,Stylized,101
+909,tags,Resource Management,101
+910,tags,Touch-Friendly,99
+911,tags,Destruction,99
+912,tags,Interactive Fiction,99
+913,tags,Animation & Modeling,97
+914,tags,Abstract,96
+915,tags,Real-Time with Pause,95
+916,tags,2.5D,91
+917,tags,Cult Classic,91
+918,tags,Mechs,89
+919,tags,Crime,88
+920,tags,Cartoon,88
+921,tags,2D Fighter,88
+922,tags,Loot,87
+923,tags,Arena Shooter,87
+924,tags,Dystopian,86
+925,tags,Experimental,85
+926,tags,Rhythm,85
+927,tags,Wargame,84
+928,tags,Otome,84
+929,tags,Clicker,84
+930,tags,Lovecraftian,82
+931,tags,Drama,82
+932,tags,Space Sim,81
+933,tags,Pirates,79
+934,tags,Game Development,75
+935,tags,Real-Time,74
+936,tags,MOBA,73
+937,tags,Party-Based RPG,73
+938,tags,Hex Grid,72
+939,tags,Voxel,72
+940,tags,Split Screen,71
+941,tags,Trading Card Game,71
+942,tags,Naval,70
+943,tags,Noir,69
+944,tags,1980s,68
+945,tags,Tanks,66
+946,tags,Tactical RPG,66
+947,tags,Mod,64
+948,tags,VR,63
+949,tags,Psychological,63
+950,tags,Mouse only,63
+951,tags,3D Vision,62
+952,tags,Strategy RPG,62
+953,tags,Ninja,61
+954,tags,Video Production,61
+955,tags,Superhero,60
+956,tags,Documentary,60
+957,tags,CRPG,59
+958,tags,Linear,57
+959,tags,FMV,57
+960,tags,GameMaker,57
+961,tags,Software,57
+962,tags,Score Attack,56
+963,tags,Dragons,56
+964,tags,Demons,56
+965,tags,Real Time Tactics,55
+966,tags,Thriller,54
+967,tags,Time Travel,53
+968,tags,Blood,53
+969,tags,Parody,53
+970,tags,Hacking,53
+971,tags,Alternate History,53
+972,tags,Western,52
+973,tags,Comic Book,52
+974,tags,Football,51
+975,tags,Runner,51
+976,tags,Cold War,50
+977,tags,Narration,49
+978,tags,e-sports,49
+979,tags,Science,49
+980,tags,Psychedelic,49
+981,tags,God Game,48
+982,tags,Politics,48
+983,tags,Gaming,48
+984,tags,Political,46
+985,tags,Software Training,46
+986,tags,Dinosaurs,45
+987,tags,Trains,45
+988,tags,Trading,45
+989,tags,Villain Protagonist,45
+990,tags,Audio Production,45
+991,tags,Underwater,45
+992,tags,Gothic,43
+993,tags,Vampire,43
+994,tags,Swordplay,43
+995,tags,Supernatural,40
+996,tags,Mythology,40
+997,tags,Assassin,40
+998,tags,PvE,40
+999,tags,World War I,40
+1000,tags,Hunting,39
+1001,tags,Satire,39
+1002,tags,Grid-Based Movement,38
+1003,tags,Soccer,38
+1004,tags,Programming,38
+1005,tags,Cinematic,37
+1006,tags,Character Action Game,37
+1007,tags,Class-Based,36
+1008,tags,Games Workshop,36
+1009,tags,Agriculture,36
+1010,tags,Tutorial,36
+1011,tags,Quick-Time Events,35
+1012,tags,Crowdfunded,35
+1013,tags,Soundtrack,33
+1014,tags,Based On A Novel,32
+1015,tags,Photo Editing,32
+1016,tags,Bullet Time,31
+1017,tags,Silent Protagonist,31
+1018,tags,Time Attack,31
+1019,tags,Web Publishing,30
+1020,tags,Heist,29
+1021,tags,Chess,28
+1022,tags,Asynchronous Multiplayer,28
+1023,tags,Lore-Rich,28
+1024,tags,Dark Comedy,28
+1025,tags,Typing,28
+1026,tags,Time Manipulation,27
+1027,tags,America,27
+1028,tags,Offroad,27
+1029,tags,Star Wars,27
+1030,tags,Spectacle fighter,27
+1031,tags,Rome,26
+1032,tags,On-Rails Shooter,26
+1033,tags,Conspiracy,25
+1034,tags,Martial Arts,25
+1035,tags,Warhammer 40K,24
+1036,tags,6DOF,24
+1037,tags,Fishing,24
+1038,tags,LEGO,23
+1039,tags,Pinball,23
+1040,tags,Co-op Campaign,22
+1041,tags,Sailing,22
+1042,tags,Capitalism,21
+1043,tags,Mars,21
+1044,tags,Philisophical,19
+1045,tags,Music-Based Procedural Generation,19
+1046,tags,Diplomacy,18
+1047,tags,Werewolves,17
+1048,tags,Sniper,17
+1049,tags,Modern,17
+1050,tags,Word Game,17
+1051,tags,Inventory Management,16
+1052,tags,Mining,16
+1053,tags,Sokoban,16
+1054,tags,Batman,15
+1055,tags,Gun Customization,15
+1056,tags,Nonlinear,15
+1057,tags,Horses,15
+1058,tags,TrackIR,14
+1059,tags,Benchmark,14
+1060,tags,Lara Croft,13
+1061,tags,Gambling,13
+1062,tags,Golf,13
+1063,tags,Dynamic Narration,11
+1064,tags,Lemmings,11
+1065,tags,Basketball,10
+1066,tags,Feature Film,10
+1067,tags,Mini Golf,9
+1068,tags,Experience,8
+1069,tags,Conversation,8
+1070,tags,Wrestling,8
+1071,tags,Pool,7
+1072,tags,Artificial Intelligence,7
+1073,tags,Spelling,7
+1074,tags,Mystery Dungeon,7
+1075,tags,Transhumanism,6
+1076,tags,NSFW,6
+1077,tags,Intentionally Awkward Controls,6
+1078,tags,Steam Machine,6
+1079,tags,Cycling,5
+1080,tags,Foreign,5
