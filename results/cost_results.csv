@@ -1,0 +1,9 @@
+Model,Params,Best_Epoch,Train_Sec,Infer_ms_per_user,Peak_GPU_MB
+lightgcn,3653568,44,70.1,0.0246,245.0
+simgcl,3653568,4,13.94,0.0246,304.6
+recafr_lightgcn,3719360,14,55.79,0.0252,263.5
+recafr_simgcl,3719360,6,32.52,0.0251,306.5
+bert4rec,1032512,30,26.99,0.046,292.6
+recafr_bert4rec,1098304,20,26.79,0.0436,379.8
+sasrec,1028160,30,34.37,0.0461,769.5
+recafr_sasrec,1093952,20,30.26,0.0423,856.3
