@@ -1,0 +1,126 @@
+# Steam Video Games Two-Stage Temporal Recommendation Configuration
+#   - val stage:  train_edges_val (< 2017-01-01) -> early stopping on eval_val_warm
+#   - test stage: train_edges_test (< 2017-07-01) -> train fixed best_epoch, evaluate warm & full
+
+experiment:
+  data_dir: processed_data
+  cache_dir: data/review_cache
+  output_dir: results
+  device: cuda
+  seeds: [42, 43, 44]
+  ks: [5, 10, 20]
+  drop_review_ratio: 0.0
+
+train:
+  lr: 0.002
+  batch_size: 2048
+  max_epochs: 50
+  eval_every: 2
+  patience: 5
+  select_metric: NDCG@10
+
+models:
+  lightgcn:
+    emb_dim: 64
+    n_layers: 3
+    l2_reg: 1.0e-4
+
+  simgcl:
+    emb_dim: 64
+    n_layers: 2
+    l2_reg: 1.0e-4
+    eps: 0.1
+    cl_weight: 0.05
+    cl_temp: 0.2
+
+  recafr_lightgcn:
+    emb_dim: 64
+    n_layers: 3
+    l2_reg: 1.0e-4
+    lambda_rev: 0.05
+    lambda_align: 0.05
+    cl_temp: 0.2
+    view_mode: mlp
+    use_text_init: true
+    use_user_cl: true
+    use_item_cl: true
+
+  recafr_simgcl:
+    emb_dim: 64
+    n_layers: 2
+    l2_reg: 1.0e-4
+    eps: 0.1
+    cl_weight: 0.05
+    lambda_rev: 0.05
+    lambda_align: 0.05
+    cl_temp: 0.2
+    view_mode: mlp
+    use_text_init: true
+    use_user_cl: true
+    use_item_cl: true
+
+  sasrec:
+    emb_dim: 64
+    max_len: 50
+    n_layers: 2
+    n_heads: 2
+    dropout: 0.2
+    lr: 0.001
+    weight_decay: 1.0e-4
+    batch_size: 256
+    max_epochs: 60
+    eval_every: 2
+    patience: 6
+
+  bert4rec:
+    emb_dim: 64
+    max_len: 50
+    n_layers: 2
+    n_heads: 2
+    dropout: 0.2
+    mask_prob: 0.2
+    last_mask_prob: 0.2
+    lr: 0.001
+    weight_decay: 1.0e-4
+    batch_size: 256
+    max_epochs: 150
+    eval_every: 5
+    patience: 8
+
+  recafr_sasrec:
+    emb_dim: 64
+    max_len: 50
+    n_layers: 2
+    n_heads: 2
+    dropout: 0.2
+    lr: 0.001
+    weight_decay: 1.0e-4
+    batch_size: 256
+    max_epochs: 60
+    eval_every: 2
+    patience: 6
+    lambda_grid: [0.02, 0.05, 0.10]
+    cl_temp: 0.2
+    use_text_init: true
+    use_user_cl: true
+    use_item_cl: true
+
+  recafr_bert4rec:
+    emb_dim: 64
+    max_len: 50
+    n_layers: 2
+    n_heads: 2
+    dropout: 0.2
+    mask_prob: 0.2
+    last_mask_prob: 0.2
+    lr: 0.001
+    weight_decay: 1.0e-4
+    batch_size: 256
+    max_epochs: 150
+    eval_every: 5
+    patience: 8
+    lambda_grid: [0.02, 0.05, 0.10]
+    cl_temp: 0.2
+    use_text_init: true
+    use_user_cl: true
+    use_item_cl: true
