@@ -34,11 +34,13 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 │   ├── val_full_results.csv            # Validation stage results (Full)
 │   ├── cost_results.csv                # Params, best epoch, training/inference runtime & VRAM
 │   ├── slice_analysis_warm.json        # Popularity (head/tail) & user activity slices (Warm)
-│   └── slice_analysis_full.json        # Popularity (head/tail/cold) & user activity slices (Full)
+│   ├── slice_analysis_full.json        # Popularity (head/tail/cold) & user activity slices (Full)
+│   └── error_analysis_deciles.json     # 10-decile user activity error analysis (NDCG@10 & Coverage@10)
 ├── scripts/
 │   ├── run_graph_experiments.py          # LightGCN, SimGCL, ReCAFR+LightGCN, ReCAFR+SimGCL
 │   ├── run_sequential_experiments.py     # SASRec, BERT4Rec
-│   └── run_recafr_seq_experiments.py     # ReCAFR+SASRec, ReCAFR+BERT4Rec
+│   ├── run_recafr_seq_experiments.py     # ReCAFR+SASRec, ReCAFR+BERT4Rec
+│   └── run_error_analysis.py             # 10-decile user activity error analysis (D1–D10)
 └── src/
     ├── data/                             # SteamDataset loader & MiniLM review encoder
     ├── eval/                             # Fixed 100-candidate evaluator, slices, case studies & metrics
@@ -103,4 +105,9 @@ python scripts/run_graph_experiments.py --config configs/experiment.yaml
 
 # Sequential Transformer + ReCAFR
 python scripts/run_recafr_seq_experiments.py --config configs/experiment.yaml
+```
+
+### 5. Run 10-Decile User Activity Error Analysis
+```bash
+python scripts/run_error_analysis.py --config configs/experiment.yaml
 ```
