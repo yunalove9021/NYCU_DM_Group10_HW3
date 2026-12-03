@@ -25,6 +25,9 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 .
 ├── configs/
 │   └── experiment.yaml                   # Hyperparameters & two-stage protocol config
+├── figures/
+│   ├── fig_slice_item_pop.png            # Item popularity slices (Head / Tail / Cold)
+│   └── fig_error_analysis_deciles_coverage.png  # 10-decile NDCG@10 vs. Coverage@10
 ├── pre_process_code/                     # Dataset preprocessing scripts
 ├── processed_data/                       # Temporal train edges, maps & 100-candidate eval sets
 ├── results/
@@ -40,7 +43,8 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 │   ├── run_graph_experiments.py          # LightGCN, SimGCL, ReCAFR+LightGCN, ReCAFR+SimGCL
 │   ├── run_sequential_experiments.py     # SASRec, BERT4Rec
 │   ├── run_recafr_seq_experiments.py     # ReCAFR+SASRec, ReCAFR+BERT4Rec
-│   └── run_error_analysis.py             # 10-decile user activity error analysis (D1–D10)
+│   ├── run_error_analysis.py             # 10-decile user activity error analysis (D1–D10)
+│   └── plot_results.py                   # Plot item popularity slices & 10-decile error analysis
 └── src/
     ├── data/                             # SteamDataset loader & MiniLM review encoder
     ├── eval/                             # Fixed 100-candidate evaluator, slices, case studies & metrics
@@ -107,7 +111,8 @@ python scripts/run_graph_experiments.py --config configs/experiment.yaml
 python scripts/run_recafr_seq_experiments.py --config configs/experiment.yaml
 ```
 
-### 5. Run 10-Decile User Activity Error Analysis
+### 5. Run 10-Decile User Activity Error Analysis & Plot Figures
 ```bash
 python scripts/run_error_analysis.py --config configs/experiment.yaml
+python scripts/plot_results.py --results_dir results --fig_dir figures
 ```
