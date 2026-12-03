@@ -225,12 +225,14 @@ def main() -> None:
     out_dir = Path(args.out_dir or exp_cfg["output_dir"])
     out_dir.mkdir(parents=True, exist_ok=True)
 
+    needs_reviews = any(m.startswith("recafr_") for m in args.models)
     ds_val = SteamDataset(
         data_dir=exp_cfg["data_dir"],
         cache_dir=exp_cfg["cache_dir"],
         stage="val",
         drop_review_ratio=float(exp_cfg.get("drop_review_ratio", 0.0)),
         seed=seeds[0],
+        load_reviews=needs_reviews,
     )
     ds_test = SteamDataset(
         data_dir=exp_cfg["data_dir"],
@@ -238,6 +240,7 @@ def main() -> None:
         stage="test",
         drop_review_ratio=float(exp_cfg.get("drop_review_ratio", 0.0)),
         seed=seeds[0],
+        load_reviews=needs_reviews,
     )
     print(f"[Graph] VAL  stage: {ds_val.summary()}", flush=True)
     print(f"[Graph] TEST stage: {ds_test.summary()}", flush=True)

@@ -27,6 +27,7 @@ class SteamDataset:
         stage: str = "val",
         drop_review_ratio: float = 0.0,
         seed: int = 42,
+        load_reviews: bool = True,
     ) -> None:
         if stage not in ("val", "test"):
             raise ValueError(f"stage must be 'val' or 'test', got '{stage}'")
@@ -73,62 +74,81 @@ class SteamDataset:
         self.item_pop = np.bincount(self.train_items, minlength=self.num_items).astype(np.float32)
         self.user_activity = np.bincount(self.train_users, minlength=self.num_users).astype(np.float32)
 
-        # Load stage-filtered training review texts & precomputed embeddings
-        rev_all = pd.read_parquet(self.cache_dir / "train_reviews_test.parquet")
-        emb_all = np.load(self.cache_dir / "review_embeddings_test.npy").astype(np.float32)
-        assert len(rev_all) == len(emb_all)
-
-        if stage == "val":
-            stage_mask = rev_all["usable_in_val"].to_numpy(dtype=bool) & rev_all["has_valid_text"].to_numpy(dtype=bool)
-        else:
-            stage_mask = rev_all["has_valid_text"].to_numpy(dtype=bool)
-
-        self.reviews_df = rev_all.loc[stage_mask].reset_index(drop=True)
-        self.review_embs = emb_all[stage_mask]
-        assert self.reviews_df["date"].max() < cutoff, (
-            f"REVIEW LEAKAGE DETECTED in stage={stage}: {self.reviews_df['date'].max()} >= {cutoff}"
-        )
-
-        # Optional controlled review dropout
-        if self.drop_review_ratio > 0.0:
-            rng = np.random.default_rng(self.seed + 999)
-            keep = rng.random(len(self.reviews_df)) >= self.drop_review_ratio
-            self.reviews_df = self.reviews_df.loc[keep].reset_index(drop=True)
-            self.review_embs = self.review_embs[keep]
-
-        self.text_dim = int(self.review_embs.shape[1])
-
-        rng_dummy = np.random.default_rng(self.seed + 1234)
-        sample_n = min(10000, len(self.review_embs))
-        if sample_n > 0:
-            s_idx = rng_dummy.choice(len(self.review_embs), size=sample_n, replace=False)
-            self.dummy_review_emb = self.review_embs[s_idx].mean(axis=0).astype(np.float32)
-        else:
-            self.dummy_review_emb = np.zeros(self.text_dim, dtype=np.float32)
-
-        # Index reviews per user and per item
+        # Load stage-filtered training review texts & precomputed embeddings (only when needed)
+        self.load_reviews = bool(load_reviews)
         self.user_review_indices: Dict[int, List[int]] = defaultdict(list)
         self.item_review_indices: Dict[int, List[int]] = defaultdict(list)
-
-        rev_u = self.reviews_df["user_idx"].to_numpy(dtype=np.int64)
-        rev_i = self.reviews_df["item_idx"].to_numpy(dtype=np.int64)
-        for idx, (u, i) in enumerate(zip(rev_u, rev_i)):
-            self.user_review_indices[int(u)].append(idx)
-            self.item_review_indices[int(i)].append(idx)
-
         self.user_has_review = np.zeros(self.num_users, dtype=bool)
         self.item_has_review = np.zeros(self.num_items, dtype=bool)
-        self.user_mean_review = np.repeat(self.dummy_review_emb[None, :], self.num_users, axis=0)
-        self.item_mean_review = np.repeat(self.dummy_review_emb[None, :], self.num_items, axis=0)
 
-        for u, idxs in self.user_review_indices.items():
-            if u < self.num_users and len(idxs) > 0:
-                self.user_has_review[u] = True
-                self.user_mean_review[u] = self.review_embs[idxs].mean(axis=0)
-        for i, idxs in self.item_review_indices.items():
-            if i < self.num_items and len(idxs) > 0:
-                self.item_has_review[i] = True
-                self.item_mean_review[i] = self.review_embs[idxs].mean(axis=0)
+        if self.load_reviews:
+            rev_parquet = self.cache_dir / "train_reviews_test.parquet"
+            emb_npy = self.cache_dir / "review_embeddings_test.npy"
+            if not rev_parquet.exists() or not emb_npy.exists():
+                raise FileNotFoundError(
+                    f"Missing review cache in '{self.cache_dir}' "
+                    f"(expected '{rev_parquet.name}' and '{emb_npy.name}').\n"
+                    "Generate them once by running:\n"
+                    "  python -m src.data.extract_reviews --data_dir processed_data --cache_dir data/review_cache\n"
+                    "(Supports either processed_data/reviews_text.csv[.gz] from Google Drive "
+                    "or raw data/raw/steam_reviews.json.gz.)"
+                )
+            rev_all = pd.read_parquet(rev_parquet)
+            emb_all = np.load(emb_npy).astype(np.float32)
+            assert len(rev_all) == len(emb_all)
+
+            if stage == "val":
+                stage_mask = rev_all["usable_in_val"].to_numpy(dtype=bool) & rev_all["has_valid_text"].to_numpy(dtype=bool)
+            else:
+                stage_mask = rev_all["has_valid_text"].to_numpy(dtype=bool)
+
+            self.reviews_df = rev_all.loc[stage_mask].reset_index(drop=True)
+            self.review_embs = emb_all[stage_mask]
+            assert self.reviews_df["date"].max() < cutoff, (
+                f"REVIEW LEAKAGE DETECTED in stage={stage}: {self.reviews_df['date'].max()} >= {cutoff}"
+            )
+
+            # Optional controlled review dropout
+            if self.drop_review_ratio > 0.0:
+                rng = np.random.default_rng(self.seed + 999)
+                keep = rng.random(len(self.reviews_df)) >= self.drop_review_ratio
+                self.reviews_df = self.reviews_df.loc[keep].reset_index(drop=True)
+                self.review_embs = self.review_embs[keep]
+
+            self.text_dim = int(self.review_embs.shape[1])
+
+            rng_dummy = np.random.default_rng(self.seed + 1234)
+            sample_n = min(10000, len(self.review_embs))
+            if sample_n > 0:
+                s_idx = rng_dummy.choice(len(self.review_embs), size=sample_n, replace=False)
+                self.dummy_review_emb = self.review_embs[s_idx].mean(axis=0).astype(np.float32)
+            else:
+                self.dummy_review_emb = np.zeros(self.text_dim, dtype=np.float32)
+
+            rev_u = self.reviews_df["user_idx"].to_numpy(dtype=np.int64)
+            rev_i = self.reviews_df["item_idx"].to_numpy(dtype=np.int64)
+            for idx, (u, i) in enumerate(zip(rev_u, rev_i)):
+                self.user_review_indices[int(u)].append(idx)
+                self.item_review_indices[int(i)].append(idx)
+
+            self.user_mean_review = np.repeat(self.dummy_review_emb[None, :], self.num_users, axis=0)
+            self.item_mean_review = np.repeat(self.dummy_review_emb[None, :], self.num_items, axis=0)
+
+            for u, idxs in self.user_review_indices.items():
+                if u < self.num_users and len(idxs) > 0:
+                    self.user_has_review[u] = True
+                    self.user_mean_review[u] = self.review_embs[idxs].mean(axis=0)
+            for i, idxs in self.item_review_indices.items():
+                if i < self.num_items and len(idxs) > 0:
+                    self.item_has_review[i] = True
+                    self.item_mean_review[i] = self.review_embs[idxs].mean(axis=0)
+        else:
+            self.reviews_df = pd.DataFrame()
+            self.review_embs = np.zeros((0, 0), dtype=np.float32)
+            self.text_dim = 0
+            self.dummy_review_emb = np.zeros(0, dtype=np.float32)
+            self.user_mean_review = np.zeros((self.num_users, 0), dtype=np.float32)
+            self.item_mean_review = np.zeros((self.num_items, 0), dtype=np.float32)
 
         # Build normalized bipartite adjacency matrix (cached per device)
         self._norm_adj_scipy = self._build_norm_adj_scipy()
@@ -275,3 +295,11 @@ class SteamDataset:
 
     def get_item_title(self, item_id: int) -> str:
         return self._item_titles.get(int(item_id), f"Item_{item_id}")
+
+    def summary(self) -> str:
+        rev_str = f"reviews={len(self.reviews_df):,}" if self.load_reviews else "reviews=skipped"
+        return (
+            f"stage={self.stage} | users={self.num_users:,} | items={self.num_items:,} "
+            f"(in_graph={len(self.in_graph_items):,}) | train_edges={len(self.train_users):,} | "
+            f"eval_warm={len(self.eval_warm_df):,} | eval_full={len(self.eval_full_df):,} | {rev_str}"
+        )

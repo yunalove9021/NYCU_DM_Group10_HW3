@@ -358,6 +358,7 @@ def main() -> None:
         stage="val",
         drop_review_ratio=float(exp_cfg.get("drop_review_ratio", 0.0)),
         seed=seeds[0],
+        load_reviews=False,
     )
     ds_test = SteamDataset(
         data_dir=exp_cfg["data_dir"],
@@ -365,6 +366,7 @@ def main() -> None:
         stage="test",
         drop_review_ratio=float(exp_cfg.get("drop_review_ratio", 0.0)),
         seed=seeds[0],
+        load_reviews=False,
     )
 
     val_warm_new, val_full_new = [], []
