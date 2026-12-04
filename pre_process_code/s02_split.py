@@ -67,7 +67,7 @@ def main():
     df["period"] = "hist"
     df.loc[df["date"] >= C.VAL_START, "period"] = "val"
     df.loc[df["date"] >= C.TEST_START, "period"] = "test"
-    df[["user_id", "product_id", "hours", "date", "pos", "period",
+    df[["row_id", "user_id", "product_id", "hours", "date", "pos", "period",
         "early_access", "compensation"]].to_parquet(C.OUT_DIR / "interactions_clean.parquet", index=False)
     log(f"5 positives (hours >= {C.POS_HOURS:g})", df[df["pos"]])
 
@@ -97,12 +97,14 @@ def main():
     mine["item_idx"] = mine["product_id"].map(p2i)
     cols = ["user_idx", "item_idx", "hours", "date"]
 
-    # val stage: 訓練邊 = K-core 後的歷史正樣本
-    core_keys = set(zip(core["user_id"], core["product_id"]))
-    is_core = [(u, p) in core_keys for u, p in zip(mine["user_id"], mine["product_id"])]
-    train_val = mine[is_core]
-    # test stage: 再加上這些使用者在驗證期間的所有正樣本 (含新遊戲)
-    train_test = pd.concat([train_val, mine[(mine["period"] == "val") & mine["pos"]]])
+    def graph_edges(x):
+        deg = x["item_idx"].map(x["item_idx"].value_counts())
+        return x[deg >= C.CORE_K]   
+
+    train_val = graph_edges(mine[(mine["period"] == "hist") & mine["pos"]])
+    assert len(train_val) == len(core), "val stage 圖應等於歷史期間 K-core"
+    train_test = graph_edges(mine[mine["period"].isin(["hist", "val"]) & mine["pos"]])
+    assert train_test["user_idx"].value_counts().min() >= C.CORE_K
 
     weak_val = mine[(mine["period"] == "hist") & ~mine["pos"]]
     weak_test = mine[mine["period"].isin(["hist", "val"]) & ~mine["pos"]]

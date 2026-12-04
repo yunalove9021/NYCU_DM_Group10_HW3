@@ -31,4 +31,7 @@ ATTR_MIN_ITEMS = 5                 # 屬性值至少連到這麼多款遊戲才�
 N_NEG = 99                         # 每題 1 正解 + 99 負樣本
 SEED = 42
 HEAD_FRAC = 0.2                    # 依圖中熱門度，前 20% 遊戲 = head，其餘 = tail
+# 使用者活躍度分組 (依訓練圖中的邊數, 固定分界, 兩個 stage 相同):
+#   low: < 7 條, mid: 7–10 條, high: >= 11 條
+ACTIVITY_CUTS = [7, 11]
 LLM_SAMPLE = 1000                  # 給 LLM 類方法的固定使用者子集大小

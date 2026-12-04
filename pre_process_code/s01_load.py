@@ -3,7 +3,7 @@
 輸出
   processed/reviews_raw.parquet   所有評論 (不含文字)
   processed/games.parquet         遊戲 metadata (只留可用欄位)
-  processed/reviews_text.parquet  (加 --keep_text 才輸出) 有 user_id 的評論文字, 給案例分析用
+評論文字由 s07_export_text.py 另外輸出。
 """
 import argparse
 import ast
@@ -39,31 +39,24 @@ def _batches(f, size):
         yield batch
 
 
-def load_reviews(keep_text, batch_size=500_000):
+def load_reviews(batch_size=500_000):
     """分批解析 (整份含文字約數 GB, 一次讀入會爆記憶體)。"""
-    parts, writer, offset, bad = [], None, 0, 0
+    parts, offset, bad = [], 0, 0
     with gzip.open(C.RAW_REVIEWS, "rt", encoding="utf-8") as f, Pool(max(cpu_count(), 1)) as pool:
         for lines in _batches(f, batch_size):
             rows = pool.map(_parse, lines, chunksize=5000)
-            bad += sum(r is None for r in rows)
-            df = pd.DataFrame([r for r in rows if r is not None], columns=REVIEW_KEYS)
+            ok = [i for i, r in enumerate(rows) if r is not None]
+            bad += len(rows) - len(ok)
+            df = pd.DataFrame([rows[i] for i in ok], columns=REVIEW_KEYS).drop(columns="text")
             df["compensation"] = df["compensation"].notna()          # 是否免費取得
-            df["row_id"] = range(offset, offset + len(df))           # 原始順序, 同日排序用
-            offset += len(df)
-            if keep_text:
-                t = pa.Table.from_pandas(
-                    df.loc[df["user_id"].notna(), ["row_id", "user_id", "product_id", "date", "text"]],
-                    preserve_index=False)
-                writer = writer or pq.ParquetWriter(C.OUT_DIR / "reviews_text.parquet", t.schema)
-                writer.write_table(t)
-            parts.append(df.drop(columns="text"))
-            print(f"  parsed {offset:,} rows", flush=True)
-    if writer:
-        writer.close()
+            # row_id = 原始檔行號 (解析失敗的行也佔一個號碼), 用於同日排序與 s07 取回文字
+            df["row_id"] = [offset + i for i in ok]
+            offset += len(lines)
+            parts.append(df)
+            print(f"  parsed {offset:,} lines", flush=True)
     df = pd.concat(parts, ignore_index=True)
     df.to_parquet(C.OUT_DIR / "reviews_raw.parquet", index=False)
     print(f"reviews: {len(df):,} rows (無法解析 {bad:,}), recommended=True 比例 {df['recommended'].mean():.4f}")
-
 
 def load_games():
     keep = ["id", "app_name", "release_date", "price", "early_access"] + C.ATTR_TYPES
@@ -88,9 +81,9 @@ def load_games():
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--keep_text", action="store_true")
-    args = ap.parse_args()
+    # ap = argparse.ArgumentParser()
+    # ap.add_argument("--keep_text", action="store_true")
+    # args = ap.parse_args()
     C.OUT_DIR.mkdir(parents=True, exist_ok=True)
     load_games()
-    load_reviews(args.keep_text)
+    load_reviews()

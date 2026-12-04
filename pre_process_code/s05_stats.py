@@ -11,6 +11,7 @@ import numpy as np
 import pandas as pd
 
 import config as C
+from s04_make_eval import head_items
 
 O = C.OUT_DIR
 
@@ -19,10 +20,17 @@ def md_table(df):
     cols = list(df.columns)
     lines = ["| " + " | ".join(map(str, cols)) + " |", "|" + "---|" * len(cols)]
     for r in df.itertuples(index=False):
-        lines.append("| " + " | ".join(f"{v:,}" if isinstance(v, (int, np.integer)) else
-                                       (f"{v:,.4f}" if isinstance(v, float) else str(v)) for v in r) + " |")
+        lines.append("| " + " | ".join(fmt(v) for v in r) + " |")
     return "\n".join(lines)
 
+def fmt(v):
+    if isinstance(v, (int, np.integer)):
+        return f"{v:,}"
+    if isinstance(v, (float, np.floating)):
+        if float(v).is_integer():
+            return f"{int(v):,}"
+        return f"{v:,.4f}".rstrip("0").rstrip(".")      # 48.6000 -> 48.6, 0.00184 -> 0.0018
+    return str(v)
 
 def main():
     out = ["# Steam V2 前處理統計", "",
@@ -49,12 +57,15 @@ def main():
         w = pd.read_csv(O / f"weak_edges_{st}.csv")
         nu, ni = e["user_idx"].nunique(), e["item_idx"].nunique()
         deg = e["item_idx"].value_counts()
-        head_share = deg.iloc[:int(np.ceil(len(deg) * C.HEAD_FRAC))].sum() / len(e)
+        # head_share = deg.iloc[:int(np.ceil(len(deg) * C.HEAD_FRAC))].sum() / len(e)
+        head = head_items(deg)
+        head_share = deg[list(head)].sum() / len(e)
         ud = e["user_idx"].value_counts()
         rows.append({"stage": st, "users": nu, "items": ni, "edges": len(e),
                      "density": round(len(e) / (nu * ni), 5),
                      "edges/user (median)": int(ud.median()),
-                     f"top {int(C.HEAD_FRAC*100)}% items edge share": round(head_share, 4),
+                     "head items": len(head),
+                     "head edge share": round(head_share, 4),
                      "weak (<2h) edges": len(w)})
     out += ["## 3. User-Item Graph", "",
             f"使用者 = 歷史期間 {C.CORE_K}-core 後的使用者 ({len(users):,} 人), 兩個 stage 相同。"

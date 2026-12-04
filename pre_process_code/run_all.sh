@@ -9,3 +9,9 @@ python s04_make_eval.py
 python s05_stats.py
 python s06_check.py
 python s07_export_text.py
+python s08_activity.py
+
+python extra_user_review_count.py
+python extra_user_review_count.py --log
+python extra_users_vs_edges.py
+python extra_users_vs_edges.py --log

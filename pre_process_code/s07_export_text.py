@@ -30,6 +30,9 @@ def main():
     p2i = dict(zip(items["product_id"], items["item_idx"]))
 
     inter = pd.read_parquet(C.OUT_DIR / "interactions_clean.parquet")
+    if "row_id" not in inter.columns:
+        raise SystemExit("interactions_clean.parquet 缺少 row_id 欄位 (由舊版 s02 產生)。"
+                        "請先用新版 s02_split.py 重跑: python s02_split.py, 再執行 s07。")
     inter = inter[inter["user_id"].isin(u2i)].set_index("row_id")
     want = set(inter.index)
 
@@ -61,6 +64,16 @@ def main():
             "usable_in_val", "usable_in_test", "early_access", "compensation", "found_funny", "text"]
     t = t.sort_values(["user_idx", "date"])[cols]
     t.to_csv(C.OUT_DIR / "reviews_text.csv.gz", index=False, compression="gzip")
+    # 依期間各存一份: hist = 2016 (含) 以前, val = 2017 上半年, test = 2017 下半年 (到 2018-01-05)
+    for p in ["hist", "val", "test"]:
+        t[t["period"] == p].to_csv(C.OUT_DIR / f"reviews_text_{p}.csv.gz", index=False, compression="gzip")
+
+    # 精簡版: 只有 user_idx, item_idx, hours, review (全資料 + 各期間)
+    s = t[["user_idx", "item_idx", "hours", "text", "period"]].rename(columns={"text": "review"})
+    s.drop(columns="period").to_csv(C.OUT_DIR / "reviews_slim.csv.gz", index=False, compression="gzip")
+    for p in ["hist", "val", "test"]:
+        s[s["period"] == p].drop(columns="period") \
+            .to_csv(C.OUT_DIR / f"reviews_slim_{p}.csv.gz", index=False, compression="gzip")
 
     print(f"reviews_text: {len(t):,} 則, {t['user_idx'].nunique():,} 位使用者")
     print(t.groupby("period").agg(n=("text", "size"),
