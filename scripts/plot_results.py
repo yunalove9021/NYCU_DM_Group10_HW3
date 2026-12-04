@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 from pathlib import Path
 from typing import Dict, List
 
@@ -32,7 +33,15 @@ def plot_slice_item_pop(results_dir: Path, fig_dir: Path, save_pdf: bool = False
 
     fig, ax = plt.subplots(figsize=(8.4, 5.0), dpi=300)
 
-    pop_labels = ["Warm Head\n(n=10,415)", "Warm Tail\n(n=3,661)", "Full Cold\n(n=3,939)"]
+    first_m = models[0][0]
+    n_head = int(round(sw[first_m]["pop_group"]["head"]["count"]))
+    n_tail = int(round(sw[first_m]["pop_group"]["tail"]["count"]))
+    n_cold = int(round(sf[first_m]["pop_group"]["cold"]["count"]))
+    pop_labels = [
+        f"Warm Head\n(n={n_head:,})",
+        f"Warm Tail\n(n={n_tail:,})",
+        f"Full Cold\n(n={n_cold:,})",
+    ]
     x = np.arange(len(pop_labels))
     n_m = len(models)
     width = 0.095
@@ -93,10 +102,13 @@ def plot_slice_item_pop(results_dir: Path, fig_dir: Path, save_pdf: bool = False
                 color=col,
             )
 
+    head_best = max(vals_by_model["sasrec"][0], vals_by_model["recafr_sasrec"][0])
+    cold_max = max(vals[2] for vals in vals_by_model.values())
+    cold_cap = math.ceil(cold_max * 200.0) / 200.0
     ax.text(
         x[0] + 0.5 * (offsets[6] + offsets[7]),
-        max(vals_by_model["sasrec"][0], vals_by_model["recafr_sasrec"][0]) + 0.014,
-        "~0.600\n(Seq. Best)",
+        head_best + 0.014,
+        f"{head_best:.3f}\n(Seq. Best)",
         ha="center",
         va="bottom",
         fontsize=8.2,
@@ -106,7 +118,7 @@ def plot_slice_item_pop(results_dir: Path, fig_dir: Path, save_pdf: bool = False
     ax.text(
         x[2],
         0.042,
-        "All models ≤ 0.025\n(zero-interaction cold limit)",
+        f"All models ≤ {cold_cap:.3f}\n(zero-interaction cold limit)",
         ha="center",
         va="bottom",
         fontsize=8.3,
@@ -200,9 +212,10 @@ def plot_error_deciles(results_dir: Path, fig_dir: Path, save_pdf: bool = False)
             zorder=3,
         )
 
+    decile_n = int(round(np.mean([d["count"] for d in deciles])))
     ax2.set_xticks(x)
     ax2.set_xticklabels(x_labels, fontsize=8.9)
-    ax2.set_xlabel("User Activity Deciles (Equal-Size Bins, n ≈ 1,408 Users per Decile; Training Games in Parentheses)")
+    ax2.set_xlabel(f"User Activity Deciles (Equal-Size Bins, n ≈ {decile_n:,} Users per Decile; Training Games in Parentheses)")
     ax2.set_ylabel("Coverage@10 (Equal-N)")
     ax2.set_ylim(0.35, 0.60)
     ax2.set_yticks(yticks)

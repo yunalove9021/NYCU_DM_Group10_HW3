@@ -31,7 +31,7 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 ├── pre_process_code/                     # Dataset preprocessing scripts
 ├── processed_data/                       # Temporal train edges, maps & 100-candidate eval sets
 ├── results/
-│   ├── test_warm_results.csv           # 3-seed main results (Warm, 14,076 users)
+│   ├── test_warm_results.csv           # 3-seed main results (Warm, 13,884 users)
 │   ├── test_full_results.csv           # 3-seed main results (Full, 16,815 users)
 │   ├── val_warm_results.csv            # Validation stage results (Warm)
 │   ├── val_full_results.csv            # Validation stage results (Full)
@@ -63,8 +63,8 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 
 1. **Validation Stage (`val`)**: Train strictly on interactions and reviews before `2017-01-01` (`train_edges_val.csv`); tune hyperparameters and select `best_epoch` via early stopping on `eval_val_warm.csv` (`NDCG@10`).
 2. **Test Stage (`test`)**: Re-train from scratch on interactions and reviews before `2017-07-01` (`train_edges_test.csv`) for the fixed `best_epoch` across 3 random seeds (`42, 43, 44`), then evaluate on fixed 100-candidate ranking sets (1 positive + 99 negatives):
-   - **Test Warm** (`eval_test_warm.csv`, 14,076 users): Ground-truth item appears in the training graph.
-   - **Test Full** (`eval_test_full.csv`, 16,815 users): Includes **3,939 (23.43%)** strict cold-start ground-truth items unseen before `2017-07-01`.
+   - **Test Warm** (`eval_test_warm.csv`, 13,884 users): Ground-truth item appears in the training graph.
+   - **Test Full** (`eval_test_full.csv`, 16,815 users): Includes **4,359 (25.92%)** strict cold-start ground-truth items unseen before `2017-07-01`.
 
 ---
 

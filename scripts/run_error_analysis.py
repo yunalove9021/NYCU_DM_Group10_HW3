@@ -1,4 +1,4 @@
-"""10-decile user activity error analysis (D1..D10, equal ~1,408 users per decile).
+"""10-decile user activity error analysis (D1..D10, equal ~1,388 users per decile).
 
 Computes NDCG@10, HR@10, Coverage@10, tail target share, mean target popularity,
 mean unique tags, and mean genre entropy across 10 equal-size user activity deciles
