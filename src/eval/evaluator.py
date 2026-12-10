@@ -8,7 +8,7 @@ Evaluates models on `eval_{stage}_{warm,full}.csv` (1 positive + 99 fixed negati
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Dict, List, Sequence, Set, Tuple
 
 import numpy as np
@@ -16,6 +16,7 @@ import pandas as pd
 import torch
 
 from src.data.steam_dataset import SteamDataset
+from src.eval.metrics import bootstrap_ci_metric
 
 
 @dataclass
@@ -24,6 +25,7 @@ class CandidateEvalOutput:
     slices: Dict[str, Dict[str, Dict[str, float]]]
     per_user: Dict[int, Dict[str, float]]
     user_pos_rank: Dict[int, int]  # 1-based rank among 100 candidates (1..100)
+    bootstrap_ci: Dict[str, Dict[str, float]] = field(default_factory=dict)
 
 
 def _parse_candidates(eval_df: pd.DataFrame) -> Tuple[np.ndarray, np.ndarray, np.ndarray]:
@@ -42,6 +44,10 @@ def evaluate_candidates(
     ks: Sequence[int] = (5, 10, 20),
     batch_size: int = 1024,
     device: torch.device = torch.device("cuda"),
+    compute_bootstrap: bool = False,
+    n_bootstrap: int = 1000,
+    bootstrap_alpha: float = 0.05,
+    bootstrap_seed: int = 42,
 ) -> CandidateEvalOutput:
     """Evaluate a model on fixed 100-candidate test/validation sets (`warm` or `full`)."""
     model.eval()
@@ -125,11 +131,24 @@ def evaluate_candidates(
             g_res["count"] = float(len(grp_users))
             slices[col][str(grp_val)] = g_res
 
+    bootstrap_ci: Dict[str, Dict[str, float]] = {}
+    if compute_bootstrap and per_user:
+        boot_metrics = ["MRR"] + [f"{m}@{k}" for k in ks for m in ("HR", "NDCG")]
+        for met in boot_metrics:
+            bootstrap_ci[met] = bootstrap_ci_metric(
+                per_user,
+                metric=met,
+                n_resamples=n_bootstrap,
+                alpha=bootstrap_alpha,
+                seed=bootstrap_seed,
+            )
+
     return CandidateEvalOutput(
         summary=summary,
         slices=slices,
         per_user=per_user,
         user_pos_rank=user_pos_rank,
+        bootstrap_ci=bootstrap_ci,
     )
 
 

@@ -127,40 +127,44 @@ class ReCAFRSeq(BaseRecommender):
 
         # User-side review CL & alignment CL
         if self.use_user_cl:
-            two_u = self.u_has_two_buf[batch_users]
-            valid_rev_u = batch_users[two_u]
-            if valid_rev_u.numel() >= 2:
-                h_u1, h_u2 = self._get_user_views(valid_rev_u)
-                loss_rev_u = infonce_loss(h_u1, h_u2, temperature=self.cl_temp)
+            if self.lambda_rev > 0.0:
+                two_u = self.u_has_two_buf[batch_users]
+                valid_rev_u = batch_users[two_u]
+                if valid_rev_u.numel() >= 2:
+                    h_u1, h_u2 = self._get_user_views(valid_rev_u)
+                    loss_rev_u = infonce_loss(h_u1, h_u2, temperature=self.cl_temp)
 
-            any_u = self.u_has_any_buf[batch_users]
-            valid_align_u = batch_users[any_u]
-            if valid_align_u.numel() >= 2:
-                h_u1_a, h_u2_a = self._get_user_views(valid_align_u)
-                pick = (torch.rand(valid_align_u.shape[0], 1, device=dev) > 0.5).float()
-                h_u = pick * h_u1_a + (1.0 - pick) * h_u2_a
-                loss_align_u = infonce_loss(
-                    user_repr[any_u], h_u, temperature=self.cl_temp
-                )
+            if self.lambda_align > 0.0:
+                any_u = self.u_has_any_buf[batch_users]
+                valid_align_u = batch_users[any_u]
+                if valid_align_u.numel() >= 2:
+                    h_u1_a, h_u2_a = self._get_user_views(valid_align_u)
+                    pick = (torch.rand(valid_align_u.shape[0], 1, device=dev) > 0.5).float()
+                    h_u = pick * h_u1_a + (1.0 - pick) * h_u2_a
+                    loss_align_u = infonce_loss(
+                        user_repr[any_u], h_u, temperature=self.cl_temp
+                    )
 
         # Item-side review CL & alignment CL
         if self.use_item_cl and batch_item_ids.numel() >= 2:
             uniq_i = torch.unique(batch_item_ids)
-            two_i = self.i_has_two_buf[uniq_i]
-            valid_rev_i = uniq_i[two_i]
-            if valid_rev_i.numel() >= 2:
-                h_i1, h_i2 = self._get_item_views(valid_rev_i)
-                loss_rev_i = infonce_loss(h_i1, h_i2, temperature=self.cl_temp)
+            if self.lambda_rev > 0.0:
+                two_i = self.i_has_two_buf[uniq_i]
+                valid_rev_i = uniq_i[two_i]
+                if valid_rev_i.numel() >= 2:
+                    h_i1, h_i2 = self._get_item_views(valid_rev_i)
+                    loss_rev_i = infonce_loss(h_i1, h_i2, temperature=self.cl_temp)
 
-            any_i = self.i_has_any_buf[uniq_i]
-            valid_align_i = uniq_i[any_i]
-            if valid_align_i.numel() >= 2:
-                h_i1_a, h_i2_a = self._get_item_views(valid_align_i)
-                pick = (torch.rand(valid_align_i.shape[0], 1, device=dev) > 0.5).float()
-                h_i = pick * h_i1_a + (1.0 - pick) * h_i2_a
-                # 1-based item token indices in backbone.item_emb
-                e_i = self.backbone.item_emb.weight[valid_align_i + 1]
-                loss_align_i = infonce_loss(e_i, h_i, temperature=self.cl_temp)
+            if self.lambda_align > 0.0:
+                any_i = self.i_has_any_buf[uniq_i]
+                valid_align_i = uniq_i[any_i]
+                if valid_align_i.numel() >= 2:
+                    h_i1_a, h_i2_a = self._get_item_views(valid_align_i)
+                    pick = (torch.rand(valid_align_i.shape[0], 1, device=dev) > 0.5).float()
+                    h_i = pick * h_i1_a + (1.0 - pick) * h_i2_a
+                    # 1-based item token indices in backbone.item_emb
+                    e_i = self.backbone.item_emb.weight[valid_align_i + 1]
+                    loss_align_i = infonce_loss(e_i, h_i, temperature=self.cl_temp)
 
         loss_rev = self.lambda_rev * (loss_rev_u + loss_rev_i)
         loss_align = self.lambda_align * (loss_align_u + loss_align_i)
