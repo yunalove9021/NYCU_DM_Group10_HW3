@@ -36,6 +36,10 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 │   ├── val_warm_results.csv            # Validation stage results (Warm)
 │   ├── val_full_results.csv            # Validation stage results (Full)
 │   ├── cost_results.csv                # Params, best epoch, training/inference runtime & VRAM
+│   ├── bootstrap_ci_summary.csv        # Single-model user-level Bootstrap 95% CIs (8 models)
+│   ├── bootstrap_ci_paired_summary.csv # Paired user-level Bootstrap 95% CIs (A vs. B)
+│   ├── ablation_sasrec_loss_warm.csv   # 3-seed ReCAFR+SASRec loss ablation (Warm)
+│   ├── ablation_sasrec_loss_full.csv   # 3-seed ReCAFR+SASRec loss ablation (Full)
 │   ├── slice_analysis_warm.json        # Popularity (head/tail) & user activity slices (Warm)
 │   ├── slice_analysis_full.json        # Popularity (head/tail/cold) & user activity slices (Full)
 │   └── error_analysis_deciles.json     # 10-decile user activity error analysis (NDCG@10 & Coverage@10)
@@ -43,6 +47,8 @@ Review-centric contrastive alignment (**ReCAFR**) evaluated across static Graph 
 │   ├── run_graph_experiments.py          # LightGCN, SimGCL, ReCAFR+LightGCN, ReCAFR+SimGCL
 │   ├── run_sequential_experiments.py     # SASRec, BERT4Rec
 │   ├── run_recafr_seq_experiments.py     # ReCAFR+SASRec, ReCAFR+BERT4Rec
+│   ├── run_bootstrap_eval.py             # Single-model & paired Bootstrap 95% CI evaluation
+│   ├── run_sasrec_ablation.py            # 3-seed ReCAFR+SASRec loss ablation (L_rev / L_align / SVD)
 │   ├── run_error_analysis.py             # 10-decile user activity error analysis (D1–D10)
 │   └── plot_results.py                   # Plot item popularity slices & 10-decile error analysis
 └── src/
@@ -115,4 +121,13 @@ python scripts/run_recafr_seq_experiments.py --config configs/experiment.yaml
 ```bash
 python scripts/run_error_analysis.py --config configs/experiment.yaml
 python scripts/plot_results.py --results_dir results --fig_dir figures
+```
+
+### 6. Run Bootstrap 95% CI Evaluation & SASRec Loss Ablation
+```bash
+# Single-model & paired Bootstrap 95% CIs across all 8 models (1,000 resamples)
+python scripts/run_bootstrap_eval.py --config configs/experiment.yaml
+
+# 3-seed ReCAFR+SASRec loss ablation (Full vs. w/o L_rev vs. w/o L_align vs. w/o SVD Init vs. SASRec)
+python scripts/run_sasrec_ablation.py --config configs/experiment.yaml
 ```
